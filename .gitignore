@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+pve_audit_*.txt
+*.key
+*.conf
+!docs/**/*.conf
