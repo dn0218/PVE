@@ -56,7 +56,7 @@ tailscale status | head -8
 # Datacenter → Backup → Add（GUI），或 CLI 等价：
 pvesh create /cluster/backup --storage local --mode snapshot \
   --schedule 'sun 03:00' --mailto-you-know --compress zstd --notes-template '{{guestname}}'
-# 周日 3 点全量 7 容器共 ~35G，local 还有 84G 可用，放得下约两周轮转
+# 周日 3 点全量 8 容器逻辑合计 ~200G、thin 实占 ~32G，local 还有 84G 可用，放得下 2-3 个全量轮转
 ```
 
 重要数据出机：`/mnt/shared-projects` 内是各项目工作目录，各自 git remote 已出机（InvestClaw、kl-restaurant 等都有远端），这部分风险可控。
