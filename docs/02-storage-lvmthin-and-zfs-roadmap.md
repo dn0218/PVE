@@ -22,12 +22,12 @@ lvmthin: local-lvm
 | local | dir | 94 GiB | 4.8 GiB | 84 GiB | 5.1% |
 | local-lvm | lvmthin | 348.8 GiB | 32.1 GiB | 316.6 GiB | 9.2% |
 
-local-lvm 里住着 7 个容器盘（实测 lv 名称）：
+local-lvm 里住着 8 个容器盘（实测 lv 名称）：
 `vm-100-disk-0 (12G)`, `vm-101 (26G)`, `vm-102 (22G)` … 共 8 个卷 LV（VMID 100–107），逻辑分配合计约 200G，thin 实占 32.1G（利用率 9.2%）。
 
 ### A.3 单盘为什么必须知道这些
 
-- LVM-thin **没有任何冗余**：NVMe 一坏，7 个容器全灭，备份是唯一防线。
+- LVM-thin **没有任何冗余**：NVMe 一坏，8 个容器全灭，备份是唯一防线。
 - thin-pool 的超额订阅是特性不是 bug（348G 逻辑 / 实际物理 475G），但要看住水位：`lvs -a` 里 `Data%` 超过 ~90% 前必须清理。
 - current snapshot 数：**0**（LVM-thin 无 ZFS 式原生快照文化，卷快照靠 `lvcreate -s`，本机未用）
 
@@ -93,7 +93,7 @@ zfs list -t snapshot | tail
 
 ### B.5 顺带的备份思路（单盘期间尤其重要）
 
-- `vzdump` 每周全量到 `local`（dir, 84G 可用，放得下 7 个共 ~35G 容器）：
+- `vzdump` 每周全量到 `local`（dir, 84G 可用，放得下 8 个容器逻辑 ~200G / thin 实占 ~32G，约 2-3 个全量轮转）：
   Datacenter → Backup → Add: mode snapshot, storage local, schedule 如 `sun 03:00`。
 - 重要的两个工作目录（`/mnt/shared-projects`）建议 git/rsync 出机外。
 - 探查脚本同款思路做巡检：`bash tools/pve_probe.sh` 留档对比。
